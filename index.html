@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GreenTrack 360 | Smart Plantation</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f0f7f1;
+    color: #243b2b;
+}
+
+header {
+    background: #124b2b;
+    padding: 20px 7%;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+}
+
+.hero {
+    padding: 90px 8%;
+    background: linear-gradient(120deg,#124b2b,#58a66a);
+    color: white;
+}
+
+.hero h1 {
+    font-size: 45px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.7;
+    max-width: 650px;
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 25px;
+    background: #ffffff;
+    color: #14532d;
+    padding: 13px 25px;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+section {
+    padding: 50px 7%;
+}
+
+h2 {
+    color: #14532d;
+    margin-bottom: 25px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px #0001;
+}
+
+.card h3 {
+    font-size: 16px;
+    color: #55715c;
+}
+
+.card h1 {
+    color: #16803d;
+    font-size: 32px;
+    margin-top: 15px;
+}
+
+.form {
+    max-width: 600px;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0 18px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+button {
+    padding: 12px 20px;
+    background: #16803d;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #14532d;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    margin-top: 20px;
+    min-width: 600px;
+}
+
+th, td {
+    padding: 14px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+th {
+    background: #14532d;
+    color: white;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+footer {
+    background: #124b2b;
+    color: white;
+    text-align: center;
+    padding: 30px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🌳 GreenTrack 360</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#plant">Plant Trees</a>
+        <a href="#records">Records</a>
+    </nav>
+</header>
+
+<div class="hero" id="home">
+    <h1>Green Today, Better Tomorrow!</h1>
+    <p>
+        GreenTrack 360 is a smart tree plantation and
+        carbon offset monitoring platform.
+        Track plantation activities, monitor tree survival
+        and contribute towards a sustainable environment.
+    </p>
+    <a href="#plant" class="btn">Start Plantation 🌱</a>
+</div>
+
+<section id="dashboard">
+    <h2>Environmental Dashboard</h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3>🌳 Total Trees Planted</h3>
+            <h1 id="total">0</h1>
+        </div>
+
+        <div class="card">
+            <h3>🌿 Surviving Trees</h3>
+            <h1 id="alive">0</h1>
+        </div>
+
+        <div class="card">
+            <h3>☁️ Carbon Offset (Estimated)</h3>
+            <h1 id="carbon">0 kg</h1>
+        </div>
+
+        <div class="card">
+            <h3>📍 Plantation Locations</h3>
+            <h1 id="places">0</h1>
+        </div>
+    </div>
+</section>
+
+<section id="plant">
+    <h2>Add New Plantation</h2>
+
+    <div class="form">
+        <form id="plantForm">
+
+            <label>Tree Name</label>
+            <input id="tree" placeholder="Enter tree name" required>
+
+            <label>Location</label>
+            <input id="location" placeholder="Enter location" required>
+
+            <label>Plantation Date</label>
+            <input type="date" id="date" required>
+
+            <label>Number of Trees</label>
+            <input type="number" id="quantity" min="1" required>
+
+            <label>Survival Status</label>
+            <select id="status">
+                <option>Alive</option>
+                <option>Monitoring</option>
+                <option>Dead</option>
+            </select>
+
+            <button type="submit">Add Plantation</button>
+
+        </form>
+    </div>
+</section>
+
+<section id="records">
+    <h2>Plantation Records</h2>
+
+    <input id="search"
+    placeholder="Search tree or location..."
+    oninput="showRecords()">
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Tree Name</th>
+                    <th>Location</th>
+                    <th>Date</th>
+                    <th>Quantity</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="recordsList"></tbody>
+        </table>
+    </div>
+</section>
+
+<footer>
+    <h2 style="color:white">GreenTrack 360 🌳</h2>
+    <p>Smart Tree Plantation and Carbon Offset Monitoring System</p>
+    <p>Plant Trees, Protect Nature, Save Earth.</p>
+    <p>© 2026 GreenTrack 360</p>
+</footer>
+
+<script>
+
+let records = JSON.parse(
+    localStorage.getItem("greenRecords") || "[]"
+);
+
+function save() {
+    localStorage.setItem(
+        "greenRecords",
+        JSON.stringify(records)
+    );
+}
+
+document.getElementById("plantForm")
+.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    records.push({
+        id: Date.now(),
+        tree: document.getElementById("tree").value.trim(),
+        location: document.getElementById("location").value.trim(),
+        date: document.getElementById("date").value,
+        quantity: Number(document.getElementById("quantity").value),
+        status: document.getElementById("status").value
+    });
+
+    save();
+    this.reset();
+    updateDashboard();
+    showRecords();
+
+    alert("Plantation added successfully!");
+
+});
+
+function updateDashboard() {
+
+    let total = records.reduce(
+        (s,r) => s + r.quantity, 0
+    );
+
+    let alive = records
+        .filter(r => r.status === "Alive")
+        .reduce((s,r) => s + r.quantity, 0);
+
+    let carbon = alive * 21;
+
+    let places = new Set(
+        records.map(r => r.location.toLowerCase())
+    ).size;
+
+    document.getElementById("total").innerText = total;
+    document.getElementById("alive").innerText = alive;
+    document.getElementById("carbon").innerText = carbon + " kg";
+    document.getElementById("places").innerText = places;
+}
+
+function showRecords() {
+
+    let tbody = document.getElementById("recordsList");
+    let query = document.getElementById("search").value.toLowerCase();
+
+    tbody.innerHTML = "";
+
+    records.filter(r =>
+        r.tree.toLowerCase().includes(query) ||
+        r.location.toLowerCase().includes(query)
+    ).forEach(r => {
+
+        let tr = document.createElement("tr");
+
+        [r.tree,r.location,r.date,r.quantity,r.status]
+        .forEach(value => {
+            let td = document.createElement("td");
+            td.textContent = value;
+            tr.appendChild(td);
+        });
+
+        let action = document.createElement("td");
+        let btn = document.createElement("button");
+
+        btn.textContent = "Delete";
+
+        btn.onclick = function() {
+            if(confirm("Delete this record?")) {
+                records = records.filter(x => x.id !== r.id);
+                save();
+                updateDashboard();
+                showRecords();
+            }
+        };
+
+        action.appendChild(btn);
+        tr.appendChild(action);
+        tbody.appendChild(tr);
+
+    });
+}
+
+updateDashboard();
+showRecords();
+
+</script>
+
+</body>
+</html>
